@@ -1,0 +1,89 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: none;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#hud {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    width: 280px;
+}
+
+.hud-background {
+    background: rgba(114, 114, 114, 0.25);
+    border-radius: 6px;
+    padding: 4px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bar-row {
+    display: flex;
+    gap: 4px;
+}
+
+/* Add vertical space above the health bar */
+.health-gap {
+    margin-top: 0px;
+}
+
+/* Bar containers with specific background colors */
+.bar-container {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Background colors for each bar type */
+.bar-container.hunger .bar-bg {
+    background: rgba(26, 66, 117, 0.459); /* lighter blue for hunger */
+}
+
+.bar-container.thirst .bar-bg {
+    background: rgba(63, 107, 153, 0.63); /* darker blue for thirst */
+}
+
+.bar-container.health .bar-bg {
+    background: rgba(30, 100, 60); /* darker green for health */
+}
+
+/* Default bar background style */
+.bar-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    border-radius: 4px;
+}
+
+/* Foreground bar fill */
+.bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    border-radius: 4px;
+    transition: width 0.2s ease-in-out;
+}
+
+/* Bar colors */
+.bar.hunger {
+    background-color: #0f213b;
+}
+
+.bar.thirst {
+    background-color: #2485af;
+}
+
+.bar.health {
+    background-color: #3de77b;
+}
